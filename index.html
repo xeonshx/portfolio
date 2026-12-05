@@ -15,15 +15,11 @@
 <!-- ?v= must be bumped on every deploy that changes CSS/JS. GitHub Pages
      caches assets for ~10 min, so new HTML can otherwise arrive with old
      CSS (that mismatch is what blew the graph editor up full-page once). -->
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=50">
 </head>
 <body>
 
 <!-- Mode tabs -->
-<a class="xbar edit-only" href="#" id="xbar">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>
-  <span>Trending on X, Nov 17</span><b>My AI Office clip hit 200K+ views</b><u>Watch it</u>
-</a>
 <nav class="rail" id="rail" aria-label="Jump to section"></nav>
 <nav class="mode-tabs" aria-label="Site mode">
   <button class="mtab on" data-mode="edit">EDIT</button>
@@ -31,30 +27,28 @@
 </nav>
 
 <!-- Intro (shared name + CTA; the "instrument" between them swaps per mode:
-     a video-editor timeline for EDIT, a dev terminal for BUILD) -->
+     a Premiere cut for EDIT, a Figma selection for BUILD) -->
 <header class="intro">
   <div class="clip">
     <div class="playhead edit-only"></div>
     <h1>SHAFIN<span class="accent">*</span></h1>
     <!-- BUILD: Figma-style layer selection on the name. EDIT: app.js turns
          the name into a clip that the playhead and a razor cut up. -->
-    <span class="sel build-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="sel-anchor"></b></span>
+    <span class="sel build-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="sel-size"></b></span>
   </div>
 
   <p class="pitch" id="pitch">I cut ads that <em>sell.</em></p>
 
-  <!-- BUILD instrument: dev terminal -->
-  <div class="terminal build-only" aria-hidden="true">
-    <div class="term-bar"><i></i><i></i><i></i><span>shafin — zsh</span></div>
-    <div class="term-body">
-      <p class="term-line"><span class="term-prompt">~/shafin $</span> ship <span class="term-args" id="buildStack"></span></p>
-      <p class="term-line term-ok">✓ deployed &middot; 100% uptime<span class="term-cursor"></span></p>
-    </div>
+  <!-- BUILD: a vibe-coding session replaying how the two products were
+       built. File names are the real ones from each repo. -->
+  <div class="vibe build-only" aria-hidden="true">
+    <div class="vb-bar"><i></i><i></i><i></i><span>~/projects</span></div>
+    <div class="vb-body" id="vibeBody"></div>
   </div>
 
   <div class="intro-actions">
     <a class="hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">HIRE ME ↗</a>
-    <a class="resume" href="assets/Shafin-Resume.pdf" download="Shafin-Resume.pdf">RESUME ↓</a>
+    <a class="resume resume-link" href="assets/Shafin-Resume.pdf" download="Shafin-Resume.pdf">RESUME ↓</a>
     <a class="mail" href="mailto:shafinhaque123456@gmail.com">shafinhaque123456@gmail.com</a>
   </div>
 </header>
@@ -66,6 +60,35 @@
     <div class="strip-track" id="stripTrack"></div>
   </section>
 
+  <!-- Featured: the rough cut. The poster opens the film on X, the number
+       is the post's own view count, and the loop is a screen recording of
+       the real Premiere timeline. -->
+  <section class="feature" id="roughcut">
+    <div class="ft-head">
+      <h2>Rough cuts</h2>
+      <p>I take raw multicam footage and cut the first full edit. This one shipped as Wajo's launch film for Fo.</p>
+    </div>
+    <div class="ft-grid">
+      <div class="ft-post" id="ftPost">
+        <a class="ft-poster" href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">
+          <img src="assets/video/fo-film-poster.jpg" alt="Fo launch film">
+          <span class="ft-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch on X, 2:49</span>
+        </a>
+        <p class="ft-counts"><b>2.8K</b> likes <b>257</b> reposts <b>189</b> replies <a href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">See the post ↗</a></p>
+      </div>
+      <div class="ft-side">
+        <a class="ft-stat" href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">
+          <span class="ft-num">2.1M</span>
+          <span class="ft-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg> views on X, counted Dec 5</span>
+        </a>
+        <figure class="ft-scrub">
+          <video muted loop playsinline preload="none" poster="assets/video/roughcut-scrub.jpg" src="assets/video/roughcut-scrub.mp4"></video>
+          <figcaption>My Premiere timeline for this cut. That's a real screen recording.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- Services index: big rows that jump to each section. Rows are
        built by app.js from the video list. -->
   <section class="index" id="index" aria-label="What I cut">
@@ -75,7 +98,7 @@
   <main id="reel"></main>
 
   <section class="clients">
-    <p class="clients-kicker">BRANDS I'VE CUT FOR</p>
+    <p class="clients-kicker">Brands I've cut for</p>
     <div class="logo-marquee">
       <div class="logo-track" id="logoGrid">
         <span>VKTRY</span><span>FreePrints</span><span>RescueMD</span><span>Trump Footwears</span>
@@ -90,22 +113,22 @@
 
   <section class="block socialops">
     <div class="block-head">
-      <h2 class="block-title">SOCIAL MEDIA MANAGEMENT</h2>
+      <h2 class="block-title">Social media management</h2>
       <p class="block-sub">Give me the keys. I keep it posting and growing while you run the business.</p>
     </div>
     <div class="offer">
-      <div class="orow"><span class="on">DAILY CONTENT</span><p>One edited video posted every day: shorts, reels and TikToks cut from your raw footage or built with AI.</p></div>
-      <div class="orow"><span class="on">FULL ACCOUNT OPS</span><p>Captions, hashtags, scheduling and inbox handled inside TikTok Studio and Meta Business Suite.</p></div>
-      <div class="orow"><span class="on">GROWTH REPORTING</span><p>A monthly breakdown: what got views, what converted, and what we double down on next.</p></div>
+      <div class="orow"><span class="on">Daily content</span><p>One edited video posted every day: shorts, reels and TikToks cut from your raw footage or built with AI.</p></div>
+      <div class="orow"><span class="on">Full account ops</span><p>Captions, hashtags, scheduling and inbox handled inside TikTok Studio and Meta Business Suite.</p></div>
+      <div class="orow"><span class="on">Growth reporting</span><p>A monthly breakdown: what got views, what converted, and what we double down on next.</p></div>
     </div>
     <div class="shots">
       <div class="browser small">
-        <div class="browser-bar"><i></i><i></i><i></i><span>tiktok studio · 558 posts managed</span></div>
+        <div class="browser-bar"><i></i><i></i><i></i><span>TikTok Studio, 558 posts managed</span></div>
         <img src="assets/img/social-tiktok.png" alt="TikTok Studio content dashboard" onerror="this.closest('.browser').classList.add('noimg')">
         <div class="imgph"><p>TIKTOK</p></div>
       </div>
       <div class="browser small">
-        <div class="browser-bar"><i></i><i></i><i></i><span>meta business suite · daily content ops</span></div>
+        <div class="browser-bar"><i></i><i></i><i></i><span>Meta Business Suite, daily content</span></div>
         <img src="assets/img/social-meta.png" alt="Meta Business Suite content dashboard" onerror="this.closest('.browser').classList.add('noimg')">
         <div class="imgph"><p>META</p></div>
       </div>
@@ -113,14 +136,8 @@
   </section>
 
   <section class="coaching" id="coaching">
-    <p class="coach-kicker">AND WHEN YOU WANT TO DO IT YOURSELF:</p>
-    <h2>AI COACHING<span class="accent">.</span></h2>
-    <p class="coach-line">Live 1:1 sessions where I show you my exact workflow: Google Flow, Melius node-based editing, from first prompt to a finished ad you can run.</p>
-    <div class="coach-points">
-      <span>1:1 LIVE SESSIONS</span>
-      <span>GOOGLE FLOW + MELIUS</span>
-      <span>PROMPT → FINISHED AD</span>
-    </div>
+    <h2>AI coaching<span class="accent">.</span></h2>
+    <p class="coach-line">Want to make these yourself? I teach you my exact workflow one on one, in Google Flow and Melius, from the first prompt to an ad you can run.</p>
     <a class="hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">BOOK A SESSION ↗</a>
   </section>
 
@@ -129,69 +146,78 @@
 <!-- ═══════════ BUILD WORLD ═══════════ -->
 <div id="world-build" hidden>
 
-  <!-- Build case studies: one calm row per product. Text on the left,
-       a single clean screenshot on the right, everything in one screen.
-       Numbers come from the repos and from timing the live sites. -->
+  <!-- Build case studies: each product on its own stage with its real
+       screens. Numbers come from the repos
+       and from timing the live sites. -->
   <section class="block builds">
-    <article class="case3">
-      <div class="c-text">
-        <p class="c-kicker">FEATURED BUILD</p>
-        <h2 class="c-title">SpeakSure</h2>
-        <p class="c-pitch">A Google Classroom alternative for paid English courses.</p>
-        <ul class="c-feat">
-          <li>Sequential mode: tasks unlock one at a time</li>
-          <li>Teacher approval enrollment, per-student course unlocks</li>
-          <li>Drag to reorder classwork, saved to Postgres</li>
-          <li>English, Chinese and Arabic UI</li>
-        </ul>
-        <dl class="c-nums"><div><dt>6k</dt><dd>lines of code</dd></div><div><dt>69</dt><dd>commits</dd></div><div><dt>0.25s</dt><dd>response</dd></div><div><dt>221KB</dt><dd>first load</dd></div></dl>
-        <p class="c-stack">Next.js · Supabase + RLS · dnd-kit · Vercel · built with Claude Code</p>
-        <a class="c-link" href="https://speaksure-preview.vercel.app" target="_blank" rel="noopener">View live ↗</a>
+    <div class="ptabs" role="tablist" aria-label="Projects">
+      <button type="button" role="tab" class="on" aria-selected="true" style="--tint:#5b3fa8">SpeakSure</button>
+      <button type="button" role="tab" aria-selected="false" style="--tint:#231f52">AbroadNet</button>
+    </div>
+    <article class="prod on" style="--tint:#5b3fa8">
+      <header class="prod-head">
+        <div>
+          <h2 class="c-title">SpeakSure</h2>
+          <p class="c-pitch">A Google Classroom alternative for paid English courses.</p>
+        </div>
+        <a class="c-link" href="https://speaksure-preview.vercel.app" target="_blank" rel="noopener">speaksure-preview.vercel.app ↗</a>
+      </header>
+      <div class="stage2">
+        <a class="win win-a" href="https://speaksure-preview.vercel.app" target="_blank" rel="noopener">
+          <span class="bf-bar"><i></i><i></i><i></i><span class="bf-url">speaksure-preview.vercel.app</span></span>
+          <img src="assets/img/ss-dashboard.jpg" alt="SpeakSure classes dashboard" loading="lazy">
+        </a>
       </div>
-      <figure class="c-shot"><img src="assets/img/ss-classes.jpg" alt="SpeakSure classes dashboard" loading="lazy"></figure>
+      <div class="feats">
+          <div class="feat"><figure><img src="assets/img/f-ss-seq.jpg" alt="Sequential mode switched on in a SpeakSure classroom" loading="lazy"></figure><div><h3>Lessons that unlock in order</h3><p>Teachers switch on sequential mode and each task opens only after the one before it is done. The switch saves straight to Postgres.</p></div></div>
+          <div class="feat"><figure><img src="assets/img/f-ss-teacher.jpg" alt="SpeakSure classroom header for a teacher" loading="lazy"></figure><div><h3>A classroom for every course</h3><p>Classwork and People tabs, topics, drag to reorder and a Create button, the way Google Classroom works, with a separate view for teachers and students.</p></div></div>
+          <div class="feat"><figure><img src="assets/img/f-ss-courses.jpg" alt="SpeakSure course cards in English and Chinese" loading="lazy"></figure><div><h3>Courses people pay for</h3><p>Every course card shows the next lesson and the schedule in English and Chinese. Teachers approve each student before a course unlocks.</p></div></div>
+      </div>
+      <p class="prod-meta">Next.js, TypeScript, Supabase with row level security, dnd-kit and Vercel. Built with Claude Code. The server answers in 0.25s and the first load is 221KB.</p>
     </article>
-
-    <article class="case3">
-      <div class="c-text">
-        <p class="c-kicker">CLIENT BUILD</p>
-        <h2 class="c-title">AbroadNet</h2>
-        <p class="c-pitch">A study-abroad consultancy site that turns visitors into qualified leads.</p>
-        <ul class="c-feat">
-          <li>Assessment funnel that lands leads in a Sheets CRM</li>
-          <li>Gemini chat assistant behind a PHP proxy</li>
-          <li>English / Bangla, 30 Italian universities, 534 courses</li>
-          <li>SEO setup: sitemap, GA4, Search Console</li>
-        </ul>
-        <dl class="c-nums"><div><dt>11.5k</dt><dd>lines of code</dd></div><div><dt>100</dt><dd>commits</dd></div><div><dt>0.45s</dt><dd>response</dd></div><div><dt>153KB</dt><dd>first load</dd></div></dl>
-        <p class="c-stack">React · Vite · Tailwind · Apps Script · Gemini · built with Claude Code</p>
-        <a class="c-link" href="https://abroadnetedu.com" target="_blank" rel="noopener">View live ↗</a>
+    <article class="prod" style="--tint:#231f52">
+      <header class="prod-head">
+        <div>
+          <h2 class="c-title">AbroadNet</h2>
+          <p class="c-pitch">Built for a client: a study-abroad site that turns visitors into qualified leads.</p>
+        </div>
+        <a class="c-link" href="https://abroadnetedu.com" target="_blank" rel="noopener">abroadnetedu.com ↗</a>
+      </header>
+      <div class="stage2 has-phone">
+        <a class="win win-a" href="https://abroadnetedu.com" target="_blank" rel="noopener">
+          <span class="bf-bar"><i></i><i></i><i></i><span class="bf-url">abroadnetedu.com</span></span>
+          <img src="assets/img/an-desktop.jpg" alt="AbroadNet homepage" loading="lazy">
+        </a>
+        <figure class="phone"><img src="assets/img/an-mobile.jpg" alt="AbroadNet on a phone" loading="lazy"></figure>
       </div>
-      <figure class="c-shot"><img src="assets/img/abroadnet-1.jpg" alt="AbroadNet homepage" loading="lazy"></figure>
+      <div class="feats">
+          <div class="feat"><figure><img src="assets/img/f-an-assess.jpg" alt="AbroadNet free assessment, step one of nine" loading="lazy"></figure><div><h3>A free assessment that qualifies leads</h3><p>Nine quick steps, starting with where the student wants to study. Every finished assessment lands in the client’s Google Sheets CRM, with duplicates skipped.</p></div></div>
+          <div class="feat"><figure><img src="assets/img/f-an-chat.jpg" alt="AbroadNet chat assistant" loading="lazy"></figure><div><h3>An assistant that knows the catalogue</h3><p>A Gemini chat answers questions on costs, requirements and intakes. It runs through a rate limited PHP proxy, so the key never reaches the browser.</p></div></div>
+          <div class="feat"><figure><img src="assets/img/f-an-unis.jpg" alt="AbroadNet universities page with filters" loading="lazy"></figure><div><h3>Every partner university, filterable</h3><p>Fee ranges, study levels and locations for each university, filtered by country and level, in English and Bangla.</p></div></div>
+      </div>
+      <p class="prod-meta">React, Vite, TypeScript, Tailwind, Google Apps Script and Gemini. Built with Claude Code. The server answers in 0.45s and the first load is 153KB.</p>
     </article>
   </section>
 
   <section class="block" id="ship">
-    <div class="block-head">
-      <span class="block-num">WHAT I SHIP</span>
-    </div>
+    <div class="block-head"><h2 class="block-title">What I ship</h2></div>
     <div class="srows">
-      <div class="srow"><span class="sn">01</span><h3>DASHBOARDS & SYSTEMS</h3><p>Classroom-style dashboards and internal tools for coaching centers and small businesses.</p></div>
-      <div class="srow"><span class="sn">02</span><h3>WORDPRESS</h3><p>Portfolios, landing pages and business sites that look custom, not templated.</p></div>
-      <div class="srow"><span class="sn">03</span><h3>AUTOMATION</h3><p>Playwright-powered bots and workflows: scraping, testing, repetitive tasks on autopilot.</p></div>
+      <div class="srow"><h3>Dashboards and systems</h3><p>Classroom-style dashboards and internal tools for coaching centers and small businesses.</p></div>
+      <div class="srow"><h3>WordPress</h3><p>Portfolios, landing pages and business sites that look custom, not templated.</p></div>
+      <div class="srow"><h3>Automation</h3><p>Playwright bots and workflows for scraping, testing and repetitive tasks on autopilot.</p></div>
     </div>
   </section>
-
 </div>
 
 <!-- Outro / contact (shared) -->
 <footer class="outro" id="contact">
-  <h2>GOT A PROJECT?</h2>
-  <a class="big-link" href="https://wa.me/60178708152" target="_blank" rel="noopener">LET'S TALK ↗</a>
+  <h2>Got a project?</h2>
+  <a class="big-link" href="https://wa.me/60178708152" target="_blank" rel="noopener">Let's talk ↗</a>
   <div class="outro-meta">
-    <span>© <span id="year"></span> SHAFIN</span>
-    <a href="mailto:shafinhaque123456@gmail.com">EMAIL</a>
-    <a href="https://wa.me/60178708152" target="_blank" rel="noopener">WHATSAPP</a>
-    <a href="assets/Shafin-Resume.pdf" download="Shafin-Resume.pdf">RESUME</a>
+    <span>© <span id="year"></span> Shafin</span>
+    <a href="mailto:shafinhaque123456@gmail.com">Email</a>
+    <a href="https://wa.me/60178708152" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="resume-link" href="assets/Shafin-Resume.pdf" download="Shafin-Resume.pdf">Resume</a>
   </div>
 </footer>
 
@@ -204,6 +230,6 @@
   <a class="bnav-hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">HIRE ME ↗</a>
 </nav>
 
-<script src="app.js?v=27"></script>
+<script src="app.js?v=50"></script>
 </body>
 </html>
