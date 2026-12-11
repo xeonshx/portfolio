@@ -843,10 +843,10 @@ addEventListener('scroll', () => {
     location: { l: 'Google Earth Studio', text: 'I scout the real block and plan the aerial path in Google Earth Studio, so every frame sits in a real place.' },
     previz: { l: 'Blender previz', text: 'I block out the street, the money and the camera move in Blender. Grey shapes, exact timing, the plan for every frame.' },
     skin: { l: 'Melius node graph, live', text: 'In Melius I wire my previz (purple) and reference frames (orange) into Seedance, and it renders real-looking footage on my exact camera move. The nodes are playing live.' },
-    comp: { l: 'Before: Seedance', r: 'After: final comp', text: 'I comp him back in, match his colour and light to the street, add his shadow, fix the bills on the tower and drop in real clouds. Drag to compare.' },
+    comp: { l: 'Before: Blender previz', r: 'After: final comp', text: 'From the grey previz to the finished shot. I comp him back in, match his colour and light to the street, add his shadow, fix the bills on the tower and drop in real clouds. Drag to compare.' },
   };
   const ORDER = ['key', 'location', 'previz', 'skin', 'comp'];
-  const LOGOS = { key: ['corridorkey.png'], location: ['earth.png'], previz: ['blender.png'], skin: ['melius.png', 'seedance.png'], comp: ['python.png', 'premiere.png'] };
+  const LOGOS = { key: ['corridorkey.png'], location: ['earth.png'], previz: ['blender.png'], skin: ['melius.png', 'seedance.png'], comp: ['corridorkey.png', 'earth.png', 'blender.png', 'melius.png', 'seedance.png', 'python.png', 'premiere.png'] };   // the comp is where every tool comes together
   const tag = (el, text, logos) => {
     el.innerHTML = (logos || []).map(f => `<img class="ti" src="assets/breakdown/tools/${f}" alt="">`).join('');
     el.appendChild(document.createTextNode(text));
@@ -857,7 +857,7 @@ addEventListener('scroll', () => {
   const START = { key: 4.0, previz: 0.2, skin: 2.6, comp: 0.2 };
   const started = {};
   const FPS = 24;
-  let cur = 'comp', auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 'comp', auto = false;   // no auto walkthrough: it opens on Comp and visitors click through the steps
   let inView = false, loaded = false, raf = null, stageStart = performance.now(), lastSync = 0, intro = true;
 
   const vidsOf = s => layers[s] ? [...layers[s].querySelectorAll('video')] : [];
@@ -872,16 +872,19 @@ addEventListener('scroll', () => {
   function load() {
     if (loaded) return;
     loaded = true;
-    view.querySelectorAll('[data-src]').forEach(el => {
-      el.preload = 'auto';               // buffer every stage up front so switching is instant
-      el.src = el.dataset.src;
-    });
+    // Images and the final load now; each stage's videos load when that
+    // stage opens. Preloading every clip at once queued them behind the
+    // browser's per-server connection limit and some never started.
+    view.querySelectorAll('img[data-src]').forEach(el => { el.src = el.dataset.src; });
+    base.preload = 'auto';
+    base.src = base.dataset.src;
   }
   function playCurrent() {
     if (!inView) return;
     load();
     base.play().catch(() => {});
     vidsOf(cur).forEach(v => {
+      if (!v.src && v.dataset.src) { v.preload = 'auto'; v.src = v.dataset.src; }
       if (v.hasAttribute('data-sync')) jump(v); else v.currentTime = 0;
       v.play().catch(() => {});
     });
@@ -908,8 +911,10 @@ addEventListener('scroll', () => {
     setW(wipe ? (auto ? 80 : 50) : 100);
     if (START[s] != null && base.readyState > 0 && !started[s]) { try { base.currentTime = START[s]; } catch (_) {} }
     started[s] = true;   // after the first visit the clock keeps running, so each pass shows new footage
-    tag(tagL, INFO[s].l, INFO[s].r ? null : LOGOS[s]);   // single views carry their tool logos
-    tag(tagR, INFO[s].r || '', INFO[s].r ? LOGOS[s] : null);  // wipes put them on the 'after' side
+    // On phones the before/after labels shorten so the logos fit beside them.
+    const narrow = matchMedia('(max-width: 760px)').matches && INFO[s].r && !INFO[s].split;
+    tag(tagL, narrow ? 'Before' : INFO[s].l, INFO[s].r ? null : LOGOS[s]);   // single views carry their tool logos
+    tag(tagR, narrow ? 'After' : (INFO[s].r || ''), INFO[s].r ? LOGOS[s] : null);  // wipes put them on the 'after' side
     note.textContent = INFO[s].text;
     playCurrent();
   }
@@ -987,13 +992,9 @@ addEventListener('scroll', () => {
     }
   }), { threshold: 0.25 }).observe(view);
 
-  // Open on the finished shot, then the reel walks through the steps.
+  // Open on Comp: the previz against the finished shot, split down the middle.
+  intro = false;
   show('comp');
-  setW(0);
-  view.classList.remove('wiping');
-  tabs.forEach(t => t.classList.remove('on'));
-  tagL.textContent = 'Final';
-  note.textContent = 'The finished shot. Tap a step below to see how it was made.';
 })();
 
 // ── AI coaching graph: load and play its two live nodes only on screen ──
@@ -1029,3 +1030,9 @@ addEventListener('scroll', () => {
   }), { threshold: 0.6 });
   io.observe(el);
 })();
+
+// Coaching: the proof link scrolls to the breakdown and opens it on Comp
+document.querySelector('.coach-proof')?.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('breakdown')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});

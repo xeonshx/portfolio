@@ -15,7 +15,7 @@
 <!-- ?v= must be bumped on every deploy that changes CSS/JS. GitHub Pages
      caches assets for ~10 min, so new HTML can otherwise arrive with old
      CSS (that mismatch is what blew the graph editor up full-page once). -->
-<link rel="stylesheet" href="styles.css?v=81">
+<link rel="stylesheet" href="styles.css?v=88">
 </head>
 <body>
 
@@ -91,7 +91,7 @@
 
   <!-- Shot breakdown: one viewer, every stage of an AI shot, frame-synced
        so switching stages keeps the same moment. Skin is the Melius node
-       graph with its previz and Seedance nodes playing; Comp is a drag wipe to the final. -->
+       graph with its previz and Seedance nodes playing; Comp is a drag wipe from the previz to the final. -->
   <section class="feature bd" id="breakdown">
     <div class="ft-head">
       <h2>Making the Wall Street shot</h2>
@@ -121,7 +121,7 @@
         </div>
       </div>
       <div class="bd-layer wipe" data-stage="comp">
-        <video class="a" data-sync muted playsinline loop preload="none" data-src="assets/breakdown/seedance.mp4"></video>
+        <video class="a" data-sync muted playsinline loop preload="none" data-src="assets/breakdown/previz.mp4"></video>
       </div>
       <div class="bd-handle" id="bdHandle" role="slider" aria-label="Drag to compare the two versions" tabindex="0"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
       <span class="bd-tag bd-tag-l" id="bdTagL">Final</span>
@@ -133,7 +133,7 @@
       <button type="button" role="tab" data-stage="location"><img src="assets/breakdown/t-location.jpg?v=2" alt=""><b>Location</b><span><img class="ti" src="assets/breakdown/tools/earth.png" alt="">Google Earth Studio</span></button>
       <button type="button" role="tab" data-stage="previz"><img src="assets/breakdown/t-previz.jpg?v=2" alt=""><b>Previz</b><span><img class="ti" src="assets/breakdown/tools/blender.png" alt="">Blender</span></button>
       <button type="button" role="tab" data-stage="skin"><img src="assets/breakdown/t-skin.jpg?v=2" alt=""><b>Skin</b><span><img class="ti" src="assets/breakdown/tools/melius.png" alt=""><img class="ti" src="assets/breakdown/tools/seedance.png" alt="">Melius, Seedance</span></button>
-      <button type="button" role="tab" data-stage="comp"><img src="assets/breakdown/t-comp.jpg?v=2" alt=""><b>Comp</b><span><img class="ti" src="assets/breakdown/tools/python.png" alt=""><img class="ti" src="assets/breakdown/tools/premiere.png" alt="">Python, Premiere</span></button>
+      <button type="button" role="tab" data-stage="comp" title="Corridor Key, Google Earth Studio, Blender, Melius, Seedance, Python, Premiere Pro"><img src="assets/breakdown/t-comp.jpg?v=2" alt=""><b>Comp</b><span><img class="ti" src="assets/breakdown/tools/corridorkey.png" alt=""><img class="ti" src="assets/breakdown/tools/earth.png" alt=""><img class="ti" src="assets/breakdown/tools/blender.png" alt=""><img class="ti" src="assets/breakdown/tools/melius.png" alt=""><img class="ti" src="assets/breakdown/tools/seedance.png" alt=""><img class="ti" src="assets/breakdown/tools/python.png" alt=""><img class="ti" src="assets/breakdown/tools/premiere.png" alt=""></span></button>
     </div>
     <div class="bd-foot">
       <p class="bd-note" id="bdNote"></p>
@@ -191,7 +191,10 @@
     <div class="coach-text">
       <h2>AI coaching<span class="accent">.</span></h2>
       <p class="coach-line">Want to make these yourself? I teach you my exact workflow one on one, in Google Flow and Melius, from the first prompt to an ad you can run.</p>
-      <a class="hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">BOOK A SESSION ↗</a>
+      <div class="coach-actions">
+        <a class="hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">BOOK A SESSION ↗</a>
+        <a class="coach-proof" href="#breakdown">See how I made the Wall Street shot ↑</a>
+      </div>
     </div>
     <!-- The same live Melius graph as the Wall Street breakdown, framed on
          the wiring: previz and references into Seedance, nodes playing. -->
@@ -209,6 +212,7 @@
         <video class="bd-node" style="left:35.18%;top:15.83%;width:11.57%;height:10.83%" muted playsinline loop preload="none" data-src="assets/breakdown/previz.mp4"></video>
         <video class="bd-node out" style="left:57.51%;top:26.12%;width:18.31%;height:17.46%" muted playsinline loop preload="none" data-src="assets/breakdown/seedance.mp4"></video>
       </div>
+      <p class="cg-cap">The real Melius graph behind the Wall Street shot</p>
     </div>
   </section>
 
@@ -301,6 +305,6 @@
   <a class="bnav-hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">HIRE ME ↗</a>
 </nav>
 
-<script src="app.js?v=82"></script>
+<script src="app.js?v=88"></script>
 </body>
 </html>
