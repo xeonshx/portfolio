@@ -15,7 +15,7 @@
 <!-- ?v= must be bumped on every deploy that changes CSS/JS. GitHub Pages
      caches assets for ~10 min, so new HTML can otherwise arrive with old
      CSS (that mismatch is what blew the graph editor up full-page once). -->
-<link rel="stylesheet" href="styles.css?v=88">
+<link rel="stylesheet" href="styles.css?v=90">
 </head>
 <body>
 
@@ -225,11 +225,7 @@
        screens. Numbers come from the repos
        and from timing the live sites. -->
   <section class="block builds">
-    <div class="ptabs" role="tablist" aria-label="Projects">
-      <button type="button" role="tab" class="on" aria-selected="true" style="--tint:#5b3fa8">SpeakSure</button>
-      <button type="button" role="tab" aria-selected="false" style="--tint:#231f52">AbroadNet</button>
-    </div>
-    <article class="prod on" style="--tint:#5b3fa8">
+    <article class="prod" style="--tint:#5b3fa8">
       <header class="prod-head">
         <div>
           <h2 class="c-title">SpeakSure</h2>
@@ -272,6 +268,46 @@
       </div>
       <p class="prod-meta">React, Vite, TypeScript, Tailwind, Google Apps Script and Gemini. Built with Claude Code. The server answers in 0.45s and the first load is 153KB.</p>
     </article>
+    <article class="prod tool">
+      <header class="prod-head">
+        <div>
+          <h2 class="c-title">Claude Bridge for Premiere Pro</h2>
+          <p class="c-pitch">I extended Shown’s Claude Bridge, an MCP server that lets Claude read and edit Premiere Pro timelines.</p>
+        </div>
+      </header>
+      <div class="tool-stage">
+        <div class="ts-nums">
+          <div><b>28</b><span>Premiere tools I added</span></div>
+          <div><b>53</b><span>tools in the bridge now, including the original ones</span></div>
+        </div>
+        <dl class="ts-manifest" aria-label="The 28 Premiere tools I built"><div><dt>Read</dt><dd>read_timeline, snapshot, timecode</dd></div><div><dt>Render</dt><dd>render_frames, render_source</dd></div><div><dt>Edit</dt><dd>ripple_delete, ripple_delete_ranges, insert_gap, move_range, place_clip, set_speed, move_markers</dd></div><div><dt>Effects</dt><dd>audio_fade, copy_effects, list_effects, set_effect_param, transition</dd></div><div><dt>Media</dt><dd>replace_media, title_card, versioned_path</dd></div><div><dt>Captions</dt><dd>captions_from_transcripts, find_words, bleep, read_captions, edit_captions</dd></div><div><dt>Jobs</dt><dd>job_start, job_status, job_cancel</dd></div></dl>
+      </div>
+      <div class="tfeats"><div><h3>Checks before it edits</h3><p>An edit is refused if that part of the timeline changed, longer edits save a snapshot first, and sequences Claude makes are labelled magenta.</p></div><div><h3>Frame-exact renders</h3><p>Exports frames and audio at an exact timecode, including 23.976 and drop-frame, and puts In/Out and proxy settings back afterwards.</p></div><div><h3>Background jobs</h3><p>Long tasks show progress and can be cancelled, and the panel in Premiere shows when Claude is editing.</p></div></div>
+      <p class="prod-meta">Node.js, MCP SDK, ExtendScript, a CEP panel and ffmpeg. Written with Claude Code on top of the original bridge, and used on Shown client projects.</p>
+    </article>
+    <article class="prod tool">
+      <header class="prod-head">
+        <div>
+          <h2 class="c-title">Take Finder</h2>
+          <p class="c-pitch">A rough cut pipeline. It takes the recorder audio, camera proxies and the script, and builds a synced, labelled timeline of every take in Premiere.</p>
+        </div>
+      </header>
+      <div class="tool-stage">
+        <div class="ts-nums">
+          <div><b>15/15</b><span>recorder files synced on the first test shoot, by matching spoken words</span></div>
+          <div><b>248</b><span>takes found across 49 script lines on one shoot</span></div>
+        </div>
+        <div class="ts-label" aria-label="How every take is labelled in the timeline">
+          <small>Every take, labelled in plain words</small>
+          <p><b>1/3</b> CAM A <i></i> HOOK 2 <i></i> LINE 1 <i></i> MAIN LINE</p>
+          <p><b>2/3</b> CAM B <i></i> HOOK 2 <i></i> LINE 1 <i></i> ALT 1</p>
+          <p><b>3/3</b> CAM A <i></i> HOOK 2 <i></i> LINE 1 <i></i> ALT 2</p>
+        </div>
+      </div>
+      <div class="tfeats"><div><h3>Every take of every line</h3><p>Takes are split by slate and start at the beginning of the sentence, so words are not cut off.</p></div><div><h3>Suggests the best takes</h3><p>Scores each take for stumbles, wind and dragged words, and suggests the best three for the editor to check.</p></div><div><h3>A panel inside Premiere</h3><p>Select a clip in the cut and it lists the other takes of that line, so you can jump between them.</p></div></div>
+      <p class="prod-meta">Python, faster-whisper, WhisperX, Cohere Transcribe, rapidfuzz, MediaPipe and an ExtendScript panel. Written with Claude Code and used on Shown client projects.</p>
+    </article>
+    <a class="gh-link" href="https://github.com/shXfin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>More of my code on GitHub ↗</a>
   </section>
 
   <section class="block" id="ship">
@@ -292,6 +328,8 @@
     <span>© <span id="year"></span> Shafin</span>
     <a href="mailto:shafinhaque123456@gmail.com">Email</a>
     <a href="https://wa.me/60178708152" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.linkedin.com/in/arafath-shafin/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/shXfin" target="_blank" rel="noopener">GitHub</a>
     <a class="resume-link" href="assets/Shafin-Resume.pdf" download="Shafin-Resume.pdf">Resume</a>
   </div>
 </footer>
