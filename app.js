@@ -413,7 +413,8 @@ function renderIndex() {
     meta: `${s.videos.length} ${s.videos.length === 1 ? 'clip' : 'clips'}`,
     trend: s.videos.some(v => v.trend),
   })).concat(EXTRA_ROWS);
-  rows.unshift({ title: 'Rough cuts', target: '#roughcut', img: 'assets/video/roughcut-scrub.jpg', wideImg: true });
+  rows.unshift({ title: 'Rough cuts', target: '#roughcut', img: 'assets/video/roughcut-scrub.jpg', wideImg: true },
+    { title: 'Making the Wall Street shot', target: '#breakdown', img: 'assets/breakdown/poster.jpg', wideImg: true });
 
   list.innerHTML = '';
   rows.forEach(r => {
@@ -575,6 +576,7 @@ function buildRail() {
   const items = [{ el: document.querySelector('.intro'), label: 'Top' }];
   if (mode === 'edit') {
     const rc = document.getElementById('roughcut'); if (rc) items.push({ el: rc, label: 'Rough cuts' });
+    const bd = document.getElementById('breakdown'); if (bd) items.push({ el: bd, label: 'Wall Street shot' });
     items.push({ el: document.getElementById('index'), label: 'Services' });
     document.querySelectorAll('#reel .block').forEach(b => items.push({ el: b, label: cap(name(b)) }));
     const so = document.querySelector('.socialops'); if (so) items.push({ el: so, label: 'Social Media' });
@@ -816,4 +818,214 @@ addEventListener('scroll', () => {
   new IntersectionObserver(es => es.forEach(e => {
     e.isIntersecting ? vid.play().catch(() => {}) : vid.pause();
   }), { threshold: 0.3 }).observe(vid);
+})();
+
+// ── Shot breakdown ──
+// One viewer for every stage of the shot. The final plays underneath as
+// the clock; synced stages jump to the same frame, so switching keeps the
+// same moment. Skin wipes previz to Seedance, Comp wipes Seedance to the
+// final. It plays itself like a breakdown reel until someone clicks or
+// drags, then it's theirs.
+(() => {
+  const view = document.getElementById('bdView');
+  if (!view) return;
+  const base = view.querySelector('.bd-base');
+  const layers = {};
+  view.querySelectorAll('.bd-layer').forEach(l => { layers[l.dataset.stage] = l; });
+  const tabs = [...document.querySelectorAll('#bdRail button')];
+  const tagL = document.getElementById('bdTagL');
+  const tagR = document.getElementById('bdTagR');
+  const note = document.getElementById('bdNote');
+  const tc = document.getElementById('bdTc');
+  const handle = document.getElementById('bdHandle');
+  const INFO = {
+    key: { l: 'Studio take', r: 'Keyed', split: true, text: 'I key the studio take in Corridor Key, hair and all, so he can stand anywhere.' },
+    location: { l: 'Google Earth Studio', text: 'I scout the real block and plan the aerial path in Google Earth Studio, so every frame sits in a real place.' },
+    previz: { l: 'Blender previz', text: 'I block out the street, the money and the camera move in Blender. Grey shapes, exact timing, the plan for every frame.' },
+    skin: { l: 'Melius node graph, live', text: 'In Melius I wire my previz (purple) and reference frames (orange) into Seedance, and it renders real-looking footage on my exact camera move. The nodes are playing live.' },
+    comp: { l: 'Before: Seedance', r: 'After: final comp', text: 'I comp him back in, match his colour and light to the street, add his shadow, fix the bills on the tower and drop in real clouds. Drag to compare.' },
+  };
+  const ORDER = ['key', 'location', 'previz', 'skin', 'comp'];
+  const LOGOS = { key: ['corridorkey.png'], location: ['earth.png'], previz: ['blender.png'], skin: ['melius.png', 'seedance.png'], comp: ['python.png', 'premiere.png'] };
+  const tag = (el, text, logos) => {
+    el.innerHTML = (logos || []).map(f => `<img class="ti" src="assets/breakdown/tools/${f}" alt="">`).join('');
+    el.appendChild(document.createTextNode(text));
+  };
+  const HOLD = { key: 5000, location: 4800, previz: 6000, skin: 9000, comp: 11000 };
+  // Where each stage starts on the clock: the open street at the top of the
+  // shot is where previz, Seedance and the final differ the most.
+  const START = { key: 4.0, previz: 0.2, skin: 2.6, comp: 0.2 };
+  const started = {};
+  const FPS = 24;
+  let cur = 'comp', auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let inView = false, loaded = false, raf = null, stageStart = performance.now(), lastSync = 0, intro = true;
+
+  const vidsOf = s => layers[s] ? [...layers[s].querySelectorAll('video')] : [];
+  const setW = v => {
+    const w = Math.max(0, Math.min(100, v));
+    view.style.setProperty('--w', w + '%');
+    handle.setAttribute('aria-valuenow', Math.round(w));
+  };
+  const jump = v => { try { v.currentTime = base.currentTime; } catch (_) {} };
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    view.querySelectorAll('[data-src]').forEach(el => {
+      el.preload = 'auto';               // buffer every stage up front so switching is instant
+      el.src = el.dataset.src;
+    });
+  }
+  function playCurrent() {
+    if (!inView) return;
+    load();
+    base.play().catch(() => {});
+    vidsOf(cur).forEach(v => {
+      if (v.hasAttribute('data-sync')) jump(v); else v.currentTime = 0;
+      v.play().catch(() => {});
+    });
+  }
+  function show(s) {
+    cur = s;
+    stageStart = performance.now();
+    tabs.forEach(t => {
+      const on = t.dataset.stage === s;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on);
+      t.style.setProperty('--p', auto ? '0%' : '100%');
+      // On phones the row scrolls sideways: keep the current stage in it.
+      const rail = t.parentElement;
+      if (on && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: t.offsetLeft - rail.offsetLeft - 16, behavior: 'smooth' });
+    });
+    Object.entries(layers).forEach(([k, l]) => {
+      l.classList.toggle('on', k === s);
+      if (k !== s) l.querySelectorAll('video').forEach(v => v.pause());
+    });
+    const wipe = !!INFO[s].r && !INFO[s].split;
+    view.classList.toggle('wiping', wipe);
+    view.classList.toggle('panels', !!INFO[s].split);   // key: one label inside each panel
+    setW(wipe ? (auto ? 80 : 50) : 100);
+    if (START[s] != null && base.readyState > 0 && !started[s]) { try { base.currentTime = START[s]; } catch (_) {} }
+    started[s] = true;   // after the first visit the clock keeps running, so each pass shows new footage
+    tag(tagL, INFO[s].l, INFO[s].r ? null : LOGOS[s]);   // single views carry their tool logos
+    tag(tagR, INFO[s].r || '', INFO[s].r ? LOGOS[s] : null);  // wipes put them on the 'after' side
+    note.textContent = INFO[s].text;
+    playCurrent();
+  }
+  function take() {                       // the visitor takes over: stop the reel
+    intro = false;
+    if (!auto) return;
+    auto = false;
+    tabs.forEach(t => t.style.setProperty('--p', '100%'));
+  }
+  function tick(now) {
+    if (!inView) { raf = null; return; }
+    const t = base.currentTime || 0;
+    const sec = Math.floor(t), fr = Math.floor((t - sec) * FPS);
+    tc.textContent = `00:00:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`;
+    // Resync at most twice a second, and only once a layer has data and
+    // isn't mid-seek, or the correction itself keeps it from ever playing.
+    if (now - lastSync > 500) {
+      lastSync = now;
+      vidsOf(cur).forEach(v => {
+        if (v.hasAttribute('data-sync') && !v.paused && !v.seeking && v.readyState >= 3 && Math.abs(v.currentTime - t) > 0.12) jump(v);
+      });
+    }
+    const el = now - stageStart;
+    if (intro) {                            // the finished shot first, untouched
+      if (auto && el > 3500) { intro = false; show('key'); }
+    } else if (auto) {
+      const p = Math.min(1, el / HOLD[cur]);
+      const tab = tabs.find(b => b.dataset.stage === cur);
+      if (tab) tab.style.setProperty('--p', (p * 100) + '%');
+      // Comp: the split swings gently between 75% and 25% so both sides stay
+      // in view the whole time (a one-way sweep hid the Seedance side after
+      // 3 s, so the reel only ever showed its first few seconds).
+      if (INFO[cur].r && !INFO[cur].split) setW(50 + 25 * Math.cos((el / HOLD[cur]) * Math.PI * 2));
+      if (p >= 1) show(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => { take(); started[t.dataset.stage] = false; show(t.dataset.stage); }));   // a click always opens on the stage's best frame
+
+  // Wipe: drag the handle, or click the picture with a mouse.
+  let dragging = false;
+  const fromX = x => { const r = view.getBoundingClientRect(); setW((x - r.left) / r.width * 100); };
+  view.addEventListener('pointerdown', e => {
+    if (!view.classList.contains('wiping')) return;
+    if (e.target.closest('.bd-handle') || e.pointerType === 'mouse') {
+      take(); dragging = true; fromX(e.clientX);
+      view.setPointerCapture(e.pointerId);
+    }
+  });
+  view.addEventListener('pointermove', e => { if (dragging) fromX(e.clientX); });
+  const stop = () => { dragging = false; };
+  view.addEventListener('pointerup', stop);
+  view.addEventListener('pointercancel', stop);
+  handle.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); take();
+    const w = parseFloat(view.style.getPropertyValue('--w')) || 50;
+    setW(w + (e.key === 'ArrowRight' ? 5 : -5));
+  });
+
+  // Only load and play while the section is on screen.
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) load();
+  }), { rootMargin: '600px 0px' }).observe(view);
+  new IntersectionObserver(es => es.forEach(e => {
+    inView = e.isIntersecting;
+    if (inView) {
+      stageStart = performance.now();
+      playCurrent();
+      if (!raf) raf = requestAnimationFrame(tick);
+    } else {
+      base.pause();
+      Object.values(layers).forEach(l => l.querySelectorAll('video').forEach(v => v.pause()));
+    }
+  }), { threshold: 0.25 }).observe(view);
+
+  // Open on the finished shot, then the reel walks through the steps.
+  show('comp');
+  setW(0);
+  view.classList.remove('wiping');
+  tabs.forEach(t => t.classList.remove('on'));
+  tagL.textContent = 'Final';
+  note.textContent = 'The finished shot. Tap a step below to see how it was made.';
+})();
+
+// ── AI coaching graph: load and play its two live nodes only on screen ──
+(() => {
+  const g = document.querySelector('.coach-graph');
+  if (!g) return;
+  const vids = [...g.querySelectorAll('video')];
+  let loaded = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      if (!loaded) { loaded = true; g.querySelectorAll('[data-src]').forEach(el => { el.src = el.dataset.src; }); }
+      vids.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+    } else vids.forEach(v => v.pause());
+  }), { threshold: 0.2 }).observe(g);
+})();
+
+// ── Rough cuts: the view count (in millions) rolls up once when it comes into view ──
+(() => {
+  const el = document.querySelector('#roughcut .ft-num');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = +el.dataset.to, fmt = n => n.toFixed(1) + 'M';   // millions, one decimal
+  el.textContent = fmt(0);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now(), D = 1600;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / D);
+      el.textContent = fmt(to * (1 - Math.pow(1 - k, 4)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  io.observe(el);
 })();

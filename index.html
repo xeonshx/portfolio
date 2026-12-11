@@ -15,7 +15,7 @@
 <!-- ?v= must be bumped on every deploy that changes CSS/JS. GitHub Pages
      caches assets for ~10 min, so new HTML can otherwise arrive with old
      CSS (that mismatch is what blew the graph editor up full-page once). -->
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=81">
 </head>
 <body>
 
@@ -68,24 +68,76 @@
       <h2>Rough cuts</h2>
       <p>I take raw multicam footage and cut the first full edit. This one shipped as Wajo's launch film for Fo.</p>
     </div>
+    <a class="ft-stat" href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">
+      <span class="ft-num" data-to="2.1">2.1M</span>
+      <span class="ft-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg><span>views on X for the Fo launch film<small>Counted Dec 12</small></span></span>
+    </a>
     <div class="ft-grid">
       <div class="ft-post" id="ftPost">
         <a class="ft-poster" href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">
           <img src="assets/video/fo-film-poster.jpg" alt="Fo launch film">
           <span class="ft-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch on X, 2:49</span>
         </a>
-        <p class="ft-counts"><b>2.8K</b> likes <b>257</b> reposts <b>189</b> replies <a href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">See the post ↗</a></p>
+        <p class="ft-counts"><b>2.6K</b> likes <b>256</b> reposts <b>193</b> replies <a href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">See the post ↗</a></p>
       </div>
       <div class="ft-side">
-        <a class="ft-stat" href="https://x.com/shivanipod/status/2127825056449388811" target="_blank" rel="noopener">
-          <span class="ft-num">2.1M</span>
-          <span class="ft-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg> views on X, counted Dec 5</span>
-        </a>
         <figure class="ft-scrub">
           <video muted loop playsinline preload="none" poster="assets/video/roughcut-scrub.jpg" src="assets/video/roughcut-scrub.mp4"></video>
           <figcaption>My Premiere timeline for this cut. That's a real screen recording.</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- Shot breakdown: one viewer, every stage of an AI shot, frame-synced
+       so switching stages keeps the same moment. Skin is the Melius node
+       graph with its previz and Seedance nodes playing; Comp is a drag wipe to the final. -->
+  <section class="feature bd" id="breakdown">
+    <div class="ft-head">
+      <h2>Making the Wall Street shot</h2>
+    </div>
+    <div class="bd-view" id="bdView">
+      <video class="bd-base" data-sync muted playsinline loop preload="none" poster="assets/breakdown/poster.jpg" data-src="assets/breakdown/final.mp4"></video>
+      <div class="bd-layer" data-stage="key"><video data-sync muted playsinline loop preload="none" data-src="assets/breakdown/key.mp4"></video></div>
+      <div class="bd-layer" data-stage="location"><video muted playsinline loop preload="none" data-src="assets/breakdown/earth.mp4"></video></div>
+      <div class="bd-layer" data-stage="previz"><video data-sync muted playsinline loop preload="none" data-src="assets/breakdown/previz.mp4"></video></div>
+      <div class="bd-layer bd-skin" data-stage="skin">
+        <!-- The real Melius canvas, made live: the previz and Seedance nodes
+             play their real footage, and the wires into the Seedance node
+             are traced on top with a signal running along them. Node
+             positions are measured on the 1245x739 screenshot. -->
+        <div class="bd-canvas">
+          <img class="bd-graph" data-src="assets/breakdown/melius-graph.jpg" alt="The Melius node graph: the Blender previz and reference frames wired into a Seedance node">
+          <svg class="bd-wires" viewBox="0 0 1245 739" aria-hidden="true">
+            <path id="bdw1" class="w-p" d="M592 145 C 652 145, 640 280, 701 280"/>
+            <path id="bdw2" class="w-o" d="M556 346 C 632 346, 626 249, 701 249"/>
+            <path id="bdw3" class="w-o" d="M574 620 C 660 620, 628 249, 701 249"/>
+            <circle r="4.5" class="d-p"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#bdw1"/></animateMotion></circle>
+            <circle r="4.5" class="d-o"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#bdw2"/></animateMotion></circle>
+            <circle r="4.5" class="d-o"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#bdw3"/></animateMotion></circle>
+          </svg>
+          <video class="bd-node" style="left:35.18%;top:15.83%;width:11.57%;height:10.83%" data-sync muted playsinline loop preload="none" data-src="assets/breakdown/previz.mp4"></video>
+          <video class="bd-node out" style="left:57.51%;top:26.12%;width:18.31%;height:17.46%" data-sync muted playsinline loop preload="none" data-src="assets/breakdown/seedance.mp4"></video>
+        </div>
+      </div>
+      <div class="bd-layer wipe" data-stage="comp">
+        <video class="a" data-sync muted playsinline loop preload="none" data-src="assets/breakdown/seedance.mp4"></video>
+      </div>
+      <div class="bd-handle" id="bdHandle" role="slider" aria-label="Drag to compare the two versions" tabindex="0"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+      <span class="bd-tag bd-tag-l" id="bdTagL">Final</span>
+      <span class="bd-tag bd-tag-r" id="bdTagR">Final</span>
+      <span class="bd-tc" id="bdTc">00:00:00:00</span>
+    </div>
+    <div class="bd-rail" id="bdRail" role="tablist" aria-label="Stages of the shot">
+      <button type="button" role="tab" data-stage="key"><img src="assets/breakdown/t-key.jpg?v=2" alt=""><b>Key</b><span><img class="ti" src="assets/breakdown/tools/corridorkey.png" alt="">Corridor Key</span></button>
+      <button type="button" role="tab" data-stage="location"><img src="assets/breakdown/t-location.jpg?v=2" alt=""><b>Location</b><span><img class="ti" src="assets/breakdown/tools/earth.png" alt="">Google Earth Studio</span></button>
+      <button type="button" role="tab" data-stage="previz"><img src="assets/breakdown/t-previz.jpg?v=2" alt=""><b>Previz</b><span><img class="ti" src="assets/breakdown/tools/blender.png" alt="">Blender</span></button>
+      <button type="button" role="tab" data-stage="skin"><img src="assets/breakdown/t-skin.jpg?v=2" alt=""><b>Skin</b><span><img class="ti" src="assets/breakdown/tools/melius.png" alt=""><img class="ti" src="assets/breakdown/tools/seedance.png" alt="">Melius, Seedance</span></button>
+      <button type="button" role="tab" data-stage="comp"><img src="assets/breakdown/t-comp.jpg?v=2" alt=""><b>Comp</b><span><img class="ti" src="assets/breakdown/tools/python.png" alt=""><img class="ti" src="assets/breakdown/tools/premiere.png" alt="">Python, Premiere</span></button>
+    </div>
+    <div class="bd-foot">
+      <p class="bd-note" id="bdNote"></p>
+      <a class="bd-yt" href="https://youtu.be/XDPoH0PD2Gw" target="_blank" rel="noopener">Watch the final in 4K ↗</a>
     </div>
   </section>
 
@@ -136,9 +188,28 @@
   </section>
 
   <section class="coaching" id="coaching">
-    <h2>AI coaching<span class="accent">.</span></h2>
-    <p class="coach-line">Want to make these yourself? I teach you my exact workflow one on one, in Google Flow and Melius, from the first prompt to an ad you can run.</p>
-    <a class="hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">BOOK A SESSION ↗</a>
+    <div class="coach-text">
+      <h2>AI coaching<span class="accent">.</span></h2>
+      <p class="coach-line">Want to make these yourself? I teach you my exact workflow one on one, in Google Flow and Melius, from the first prompt to an ad you can run.</p>
+      <a class="hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">BOOK A SESSION ↗</a>
+    </div>
+    <!-- The same live Melius graph as the Wall Street breakdown, framed on
+         the wiring: previz and references into Seedance, nodes playing. -->
+    <div class="coach-graph" aria-hidden="true">
+      <div class="cg-canvas">
+        <img data-src="assets/breakdown/melius-graph.jpg" alt="">
+        <svg class="bd-wires" viewBox="0 0 1245 739">
+          <path id="cgw1" class="w-p" d="M592 145 C 652 145, 640 280, 701 280"/>
+          <path id="cgw2" class="w-o" d="M556 346 C 632 346, 626 249, 701 249"/>
+          <path id="cgw3" class="w-o" d="M574 620 C 660 620, 628 249, 701 249"/>
+          <circle r="4.5" class="d-p"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#cgw1"/></animateMotion></circle>
+          <circle r="4.5" class="d-o"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#cgw2"/></animateMotion></circle>
+          <circle r="4.5" class="d-o"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#cgw3"/></animateMotion></circle>
+        </svg>
+        <video class="bd-node" style="left:35.18%;top:15.83%;width:11.57%;height:10.83%" muted playsinline loop preload="none" data-src="assets/breakdown/previz.mp4"></video>
+        <video class="bd-node out" style="left:57.51%;top:26.12%;width:18.31%;height:17.46%" muted playsinline loop preload="none" data-src="assets/breakdown/seedance.mp4"></video>
+      </div>
+    </div>
   </section>
 
 </div>
@@ -230,6 +301,6 @@
   <a class="bnav-hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">HIRE ME ↗</a>
 </nav>
 
-<script src="app.js?v=50"></script>
+<script src="app.js?v=82"></script>
 </body>
 </html>
