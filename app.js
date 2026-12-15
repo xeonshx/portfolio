@@ -582,7 +582,7 @@ function buildRail() {
     const so = document.querySelector('.socialops'); if (so) items.push({ el: so, label: 'Social Media' });
     const co = document.getElementById('coaching'); if (co) items.push({ el: co, label: 'AI Coaching' });
   } else {
-    const bl = document.querySelector('.builds'); if (bl) items.push({ el: bl, label: 'Projects' });
+    document.querySelectorAll('.case').forEach(c => items.push({ el: c, label: name(c) }));
     const sh = document.getElementById('ship'); if (sh) items.push({ el: sh, label: cap(name(sh)) || 'What I Ship' });
   }
   const ct = document.getElementById('contact'); if (ct) items.push({ el: ct, label: 'Contact' });

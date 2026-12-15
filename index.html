@@ -15,7 +15,7 @@
 <!-- ?v= must be bumped on every deploy that changes CSS/JS. GitHub Pages
      caches assets for ~10 min, so new HTML can otherwise arrive with old
      CSS (that mismatch is what blew the graph editor up full-page once). -->
-<link rel="stylesheet" href="styles.css?v=90">
+<link rel="stylesheet" href="styles.css?v=92">
 </head>
 <body>
 
@@ -221,96 +221,48 @@
 <!-- ═══════════ BUILD WORLD ═══════════ -->
 <div id="world-build" hidden>
 
-  <!-- Build case studies: each product on its own stage with its real
-       screens. Numbers come from the repos
-       and from timing the live sites. -->
-  <section class="block builds">
-    <article class="prod" style="--tint:#5b3fa8">
-      <header class="prod-head">
-        <div>
-          <h2 class="c-title">SpeakSure</h2>
-          <p class="c-pitch">A Google Classroom alternative for paid English courses.</p>
-        </div>
-        <a class="c-link" href="https://speaksure-preview.vercel.app" target="_blank" rel="noopener">speaksure-preview.vercel.app ↗</a>
-      </header>
-      <div class="stage2">
-        <a class="win win-a" href="https://speaksure-preview.vercel.app" target="_blank" rel="noopener">
-          <span class="bf-bar"><i></i><i></i><i></i><span class="bf-url">speaksure-preview.vercel.app</span></span>
-          <img src="assets/img/ss-dashboard.jpg" alt="SpeakSure classes dashboard" loading="lazy">
-        </a>
+  <!-- Build projects: one full-width colour band each. Same order every time:
+       name, one sentence, one big visual, three short points, stack.
+       The three Premiere panels are the real ones, rendered with sample data. -->
+  <section class="cases">
+    <article class="case k-speak"><div class="case-in">
+      <header class="case-head"><h2>SpeakSure</h2><div><p>A Google Classroom alternative for paid English courses.</p><a class="case-link" href="https://speaksure-preview.vercel.app" target="_blank" rel="noopener">Open the site ↗</a></div></header>
+      <div class="case-shot duo">
+        <a class="cwin " href="https://speaksure-preview.vercel.app" target="_blank" rel="noopener"><span class="cbar"><i></i><i></i><i></i><span>speaksure-preview.vercel.app</span></span><img src="assets/img/ss-classes.jpg" alt="SpeakSure course dashboard" loading="lazy"></a>
+        <figure class="over"><img src="assets/img/ss-classroom.jpg" alt="A SpeakSure classroom with lessons set to unlock in order" loading="lazy"></figure>
       </div>
-      <div class="feats">
-          <div class="feat"><figure><img src="assets/img/f-ss-seq.jpg" alt="Sequential mode switched on in a SpeakSure classroom" loading="lazy"></figure><div><h3>Lessons that unlock in order</h3><p>Teachers switch on sequential mode and each task opens only after the one before it is done. The switch saves straight to Postgres.</p></div></div>
-          <div class="feat"><figure><img src="assets/img/f-ss-teacher.jpg" alt="SpeakSure classroom header for a teacher" loading="lazy"></figure><div><h3>A classroom for every course</h3><p>Classwork and People tabs, topics, drag to reorder and a Create button, the way Google Classroom works, with a separate view for teachers and students.</p></div></div>
-          <div class="feat"><figure><img src="assets/img/f-ss-courses.jpg" alt="SpeakSure course cards in English and Chinese" loading="lazy"></figure><div><h3>Courses people pay for</h3><p>Every course card shows the next lesson and the schedule in English and Chinese. Teachers approve each student before a course unlocks.</p></div></div>
+      <div class="case-points"><div><h3>Lessons unlock in order</h3><p>Each task opens only after the one before it is done.</p></div><div><h3>Teachers approve students</h3><p>A course stays locked until the teacher lets the student in.</p></div><div><h3>English and Chinese</h3><p>Made for Chinese learners, so course names show in both.</p></div></div>
+      <p class="case-stack">Next.js, TypeScript, Supabase, Vercel. Built with Claude Code.</p>
+    </div></article>
+
+    <article class="case k-abroad"><div class="case-in">
+      <header class="case-head"><h2>AbroadNet</h2><div><p>A client site that turns people who want to study abroad into leads.</p><a class="case-link" href="https://abroadnetedu.com" target="_blank" rel="noopener">Open the site ↗</a></div></header>
+      <div class="case-shot withphone">
+        <a class="cwin " href="https://abroadnetedu.com" target="_blank" rel="noopener"><span class="cbar"><i></i><i></i><i></i><span>abroadnetedu.com</span></span><img src="assets/img/an-desktop-2x.jpg" alt="AbroadNet homepage" loading="lazy"></a>
+        <figure class="cphone"><img src="assets/img/an-mobile.jpg" alt="AbroadNet on a phone" loading="lazy"></figure>
       </div>
-      <p class="prod-meta">Next.js, TypeScript, Supabase with row level security, dnd-kit and Vercel. Built with Claude Code. The server answers in 0.25s and the first load is 221KB.</p>
-    </article>
-    <article class="prod" style="--tint:#231f52">
-      <header class="prod-head">
-        <div>
-          <h2 class="c-title">AbroadNet</h2>
-          <p class="c-pitch">Built for a client: a study-abroad site that turns visitors into qualified leads.</p>
-        </div>
-        <a class="c-link" href="https://abroadnetedu.com" target="_blank" rel="noopener">abroadnetedu.com ↗</a>
-      </header>
-      <div class="stage2 has-phone">
-        <a class="win win-a" href="https://abroadnetedu.com" target="_blank" rel="noopener">
-          <span class="bf-bar"><i></i><i></i><i></i><span class="bf-url">abroadnetedu.com</span></span>
-          <img src="assets/img/an-desktop.jpg" alt="AbroadNet homepage" loading="lazy">
-        </a>
-        <figure class="phone"><img src="assets/img/an-mobile.jpg" alt="AbroadNet on a phone" loading="lazy"></figure>
+      <div class="case-pair">
+        <figure><img src="assets/img/f-an-assess.jpg" alt="The AbroadNet assessment, step one of nine" loading="lazy"></figure>
+        <figure><img src="assets/img/f-an-unis.jpg" alt="AbroadNet universities with filters" loading="lazy"></figure>
       </div>
-      <div class="feats">
-          <div class="feat"><figure><img src="assets/img/f-an-assess.jpg" alt="AbroadNet free assessment, step one of nine" loading="lazy"></figure><div><h3>A free assessment that qualifies leads</h3><p>Nine quick steps, starting with where the student wants to study. Every finished assessment lands in the client’s Google Sheets CRM, with duplicates skipped.</p></div></div>
-          <div class="feat"><figure><img src="assets/img/f-an-chat.jpg" alt="AbroadNet chat assistant" loading="lazy"></figure><div><h3>An assistant that knows the catalogue</h3><p>A Gemini chat answers questions on costs, requirements and intakes. It runs through a rate limited PHP proxy, so the key never reaches the browser.</p></div></div>
-          <div class="feat"><figure><img src="assets/img/f-an-unis.jpg" alt="AbroadNet universities page with filters" loading="lazy"></figure><div><h3>Every partner university, filterable</h3><p>Fee ranges, study levels and locations for each university, filtered by country and level, in English and Bangla.</p></div></div>
+      <div class="case-points"><div><h3>A nine-step assessment</h3><p>Answers go straight into the client’s Google Sheets CRM, with duplicates skipped.</p></div><div><h3>A chat assistant</h3><p>Gemini answers questions on costs, requirements and intakes.</p></div><div><h3>University filters</h3><p>Search by country and level, in English and Bangla.</p></div></div>
+      <p class="case-stack">React, TypeScript, Tailwind, Google Apps Script, Gemini. Built with Claude Code.</p>
+    </div></article>
+
+    <article class="case k-agent"><div class="case-in">
+      <header class="case-head"><h2>Rough Cut Agent</h2><div><p>Give it the script and the footage. It finds the takes and builds a rough cut in Premiere for the editor to finish.</p></div></header>
+      <div class="panels">
+        <figure><img src="assets/img/panel-bridge.png" width="1080" height="1338" alt="Premiere Bridge panel, 14 of 15 steps done on a sample project" loading="lazy"><figcaption><h3>Premiere Bridge</h3><p>Lets Claude edit the timeline and shows which step it is on. I added 28 of its tools.</p></figcaption></figure>
+        <figure><img src="assets/img/panel-takefinder.png" width="1080" height="1338" alt="Take Finder panel listing four takes of one line" loading="lazy"><figcaption><h3>Take Finder</h3><p>Park on a clip in the cut and see the other takes of that line. One shoot had 248 takes of 49 lines.</p></figcaption></figure>
+        <figure><img src="assets/img/panel-tracker.png" width="1080" height="1338" alt="Object Tracker panel with a box around a street lamp" loading="lazy"><figcaption><h3>Object Tracker</h3><p>Draw a box around something in the shot, and a graphic can follow it.</p></figcaption></figure>
       </div>
-      <p class="prod-meta">React, Vite, TypeScript, Tailwind, Google Apps Script and Gemini. Built with Claude Code. The server answers in 0.45s and the first load is 153KB.</p>
-    </article>
-    <article class="prod tool">
-      <header class="prod-head">
-        <div>
-          <h2 class="c-title">Claude Bridge for Premiere Pro</h2>
-          <p class="c-pitch">I extended Shown’s Claude Bridge, an MCP server that lets Claude read and edit Premiere Pro timelines.</p>
-        </div>
-      </header>
-      <div class="tool-stage">
-        <div class="ts-nums">
-          <div><b>28</b><span>Premiere tools I added</span></div>
-          <div><b>53</b><span>tools in the bridge now, including the original ones</span></div>
-        </div>
-        <dl class="ts-manifest" aria-label="The 28 Premiere tools I built"><div><dt>Read</dt><dd>read_timeline, snapshot, timecode</dd></div><div><dt>Render</dt><dd>render_frames, render_source</dd></div><div><dt>Edit</dt><dd>ripple_delete, ripple_delete_ranges, insert_gap, move_range, place_clip, set_speed, move_markers</dd></div><div><dt>Effects</dt><dd>audio_fade, copy_effects, list_effects, set_effect_param, transition</dd></div><div><dt>Media</dt><dd>replace_media, title_card, versioned_path</dd></div><div><dt>Captions</dt><dd>captions_from_transcripts, find_words, bleep, read_captions, edit_captions</dd></div><div><dt>Jobs</dt><dd>job_start, job_status, job_cancel</dd></div></dl>
-      </div>
-      <div class="tfeats"><div><h3>Checks before it edits</h3><p>An edit is refused if that part of the timeline changed, longer edits save a snapshot first, and sequences Claude makes are labelled magenta.</p></div><div><h3>Frame-exact renders</h3><p>Exports frames and audio at an exact timecode, including 23.976 and drop-frame, and puts In/Out and proxy settings back afterwards.</p></div><div><h3>Background jobs</h3><p>Long tasks show progress and can be cancelled, and the panel in Premiere shows when Claude is editing.</p></div></div>
-      <p class="prod-meta">Node.js, MCP SDK, ExtendScript, a CEP panel and ffmpeg. Written with Claude Code on top of the original bridge, and used on Shown client projects.</p>
-    </article>
-    <article class="prod tool">
-      <header class="prod-head">
-        <div>
-          <h2 class="c-title">Take Finder</h2>
-          <p class="c-pitch">A rough cut pipeline. It takes the recorder audio, camera proxies and the script, and builds a synced, labelled timeline of every take in Premiere.</p>
-        </div>
-      </header>
-      <div class="tool-stage">
-        <div class="ts-nums">
-          <div><b>15/15</b><span>recorder files synced on the first test shoot, by matching spoken words</span></div>
-          <div><b>248</b><span>takes found across 49 script lines on one shoot</span></div>
-        </div>
-        <div class="ts-label" aria-label="How every take is labelled in the timeline">
-          <small>Every take, labelled in plain words</small>
-          <p><b>1/3</b> CAM A <i></i> HOOK 2 <i></i> LINE 1 <i></i> MAIN LINE</p>
-          <p><b>2/3</b> CAM B <i></i> HOOK 2 <i></i> LINE 1 <i></i> ALT 1</p>
-          <p><b>3/3</b> CAM A <i></i> HOOK 2 <i></i> LINE 1 <i></i> ALT 2</p>
-        </div>
-      </div>
-      <div class="tfeats"><div><h3>Every take of every line</h3><p>Takes are split by slate and start at the beginning of the sentence, so words are not cut off.</p></div><div><h3>Suggests the best takes</h3><p>Scores each take for stumbles, wind and dragged words, and suggests the best three for the editor to check.</p></div><div><h3>A panel inside Premiere</h3><p>Select a clip in the cut and it lists the other takes of that line, so you can jump between them.</p></div></div>
-      <p class="prod-meta">Python, faster-whisper, WhisperX, Cohere Transcribe, rapidfuzz, MediaPipe and an ExtendScript panel. Written with Claude Code and used on Shown client projects.</p>
-    </article>
+      <details class="case-more"><summary>See the 28 bridge tools</summary><p><code>read_timeline</code> <code>snapshot</code> <code>timecode</code> <code>render_frames</code> <code>render_source</code> <code>ripple_delete</code> <code>ripple_delete_ranges</code> <code>insert_gap</code> <code>move_range</code> <code>place_clip</code> <code>set_speed</code> <code>move_markers</code> <code>audio_fade</code> <code>copy_effects</code> <code>list_effects</code> <code>set_effect_param</code> <code>transition</code> <code>replace_media</code> <code>title_card</code> <code>versioned_path</code> <code>captions_from_transcripts</code> <code>find_words</code> <code>bleep</code> <code>read_captions</code> <code>edit_captions</code> <code>job_start</code> <code>job_status</code> <code>job_cancel</code></p></details>
+      <p class="case-stack">Python, Node.js, MCP, ExtendScript, WhisperX. Built with Claude Code on top of Shown’s original bridge and editing agent. Panels shown with a sample project.</p>
+    </div></article>
   </section>
 
-  <section class="block" id="ship">
-    <div class="block-head"><h2 class="block-title">What I ship</h2></div>
+  <section class="shipping" id="ship">
+    <h2>What I ship</h2>
     <div class="srows">
       <div class="srow"><h3>Dashboards and systems</h3><p>Classroom-style dashboards and internal tools for coaching centers and small businesses.</p></div>
       <div class="srow"><h3>WordPress</h3><p>Portfolios, landing pages and business sites that look custom, not templated.</p></div>
@@ -341,6 +293,6 @@
   <a class="bnav-hire" href="https://wa.me/60178708152" target="_blank" rel="noopener">HIRE ME ↗</a>
 </nav>
 
-<script src="app.js?v=88"></script>
+<script src="app.js?v=90"></script>
 </body>
 </html>
