@@ -966,8 +966,8 @@ html, body { overflow-x: clip; }
 .duo .cwin { width: 86%; }
 .over { position: absolute; right: 0; bottom: 0; width: 62%; margin: 0; background: #fff; padding: 12px; border-radius: 12px; box-shadow: 0 40px 80px -24px rgba(10,4,40,.75); }
 .withphone .cwin { width: 88%; }
-.cphone { position: absolute; right: 0; bottom: -5%; width: 19%; margin: 0; border: 7px solid #14121f; border-radius: 34px; overflow: hidden; background: #14121f; box-shadow: 0 40px 70px -22px rgba(27,10,20,.7); }
-.cphone img { border-radius: 26px; }
+.cphone { position: absolute; right: 0; bottom: -7%; width: 23.5%; margin: 0; filter: drop-shadow(0 34px 34px rgba(60,16,4,.42)) drop-shadow(0 6px 10px rgba(60,16,4,.28)); }
+.cphone img { height: auto; }
 .case-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.8vw, 24px); margin-top: clamp(56px, 7vw, 96px); }
 .case-pair figure { margin: 0; aspect-ratio: 2/1; border-radius: 12px; overflow: hidden; background: #f7f3ea; }
 .case-pair img { height: 100%; object-fit: cover; object-position: top left; }
@@ -1005,8 +1005,8 @@ html, body { overflow-x: clip; }
   .duo .cwin, .withphone .cwin { width: 100%; }
   .duo { padding-bottom: 0; }
   .over { position: static; width: 100%; margin-top: 12px; padding: 6px; }
-  .cphone { width: 30%; bottom: -14%; right: 4%; border-width: 5px; border-radius: 22px; } .cphone img { border-radius: 17px; }
-  .case-pair { grid-template-columns: 1fr; margin-top: 64px; }
+  .cphone { width: 34%; bottom: -22%; right: 3%; }
+  .case-pair { grid-template-columns: 1fr; margin-top: 88px; }
   .panels { grid-template-columns: 1fr; gap: 44px; }
   .panels h3 { margin-top: 20px; }
   .shipping .srow { grid-template-columns: 1fr; padding: 22px 0; }
