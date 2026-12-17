@@ -1011,3 +1011,57 @@ html, body { overflow-x: clip; }
   .panels h3 { margin-top: 20px; }
   .shipping .srow { grid-template-columns: 1fr; padding: 22px 0; }
 }
+
+/* ── Social media: the story set over the quiet days of the real graph ── */
+.grow { position: relative; max-width: 1240px; margin: 0 auto clamp(40px, 5vw, 72px); text-align: left; }
+.grow-say { position: absolute; left: 0; top: 0; width: 78%; z-index: 1; pointer-events: none; }
+.grow-say .block-title { text-align: left; }
+.grow-say p { margin-top: clamp(16px, 2vw, 26px); max-width: 23em; font: 500 clamp(1.3rem, 2.3vw, 2rem)/1.28 'Archivo', sans-serif; letter-spacing: -.02em; }
+.grow-chart { position: relative; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; padding-bottom: 84px; }
+.grow-chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 4px; }
+.grow-chart canvas { display: block; width: 100%; height: clamp(440px, 46vw, 620px); }
+.grow-months { position: relative; height: 22px; margin-top: 8px; font-size: .85rem; color: var(--muted); }
+.grow-months span { position: absolute; }
+.grow-read { position: absolute; bottom: 0; left: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grow-read b { display: block; font: 800 1.5rem/1.1 'Archivo', sans-serif; letter-spacing: -.03em; color: var(--accent); }
+.grow-read span { display: block; margin-top: 3px; font-size: .9rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .grow-chart canvas { height: 500px; }
+  .grow-say p { max-width: 12.5em; font-size: 1.25rem; }
+  .grow-months span:nth-child(even) { display: none; }
+}
+.socialops .offer { max-width: 1240px; }
+.socialops .orow { padding-inline: 0; }
+.grow-chart { padding-bottom: 72px; }
+/* plain labels on the graph, the real graph behind a button, and the close-ups */
+.grow-tag { position: absolute; margin: 0; pointer-events: none; transition: opacity .25s; }
+.grow-tag span { display: block; font-size: 1.05rem; font-weight: 500; }
+.grow-tag b { display: block; margin-top: 2px; font: 800 clamp(1.5rem, 3vw, 2.5rem)/1.05 'Archivo', sans-serif; letter-spacing: -.035em; }
+.grow-tag.normal { left: 26%; top: calc(clamp(440px, 46vw, 620px) - 170px); }
+.grow-tag.best { right: 17.2%; top: 34%; text-align: right; opacity: 0; }
+.grow-tag.best b { color: var(--accent); }
+.grow-chart.done .best { opacity: 1; }
+.grow-read { opacity: 0; transition: opacity .2s; }
+.grow-chart.reading .grow-read { opacity: 1; }
+.grow-chart.reading .best { opacity: 0; }
+.grow-real { position: absolute; left: 0; top: calc(clamp(440px, 46vw, 620px) + 4px); width: 100%; height: auto; transform: translateY(-88%); padding: 10px; background: #fff; border-radius: 12px; box-shadow: 0 30px 60px -30px rgba(19,18,16,.45); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.grow-chart.real { cursor: default; }
+.grow-chart.real .grow-real { opacity: 1; visibility: visible; }
+.grow-chart.real canvas, .grow-chart.real .grow-months, .grow-chart.real .grow-tag, .grow-chart.real .grow-read { opacity: 0; }
+.grow-chart canvas, .grow-months { transition: opacity .3s; }
+.grow-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 40px; flex-wrap: wrap; margin-top: 10px; }
+.grow-foot p { font-size: 1.05rem; line-height: 1.5; color: #67635a; }
+.grow-foot button { background: none; border: 0; padding: 0 0 3px; border-bottom: 2px solid var(--accent); color: var(--text); font: 600 1.05rem/1.3 'Inter', sans-serif; cursor: pointer; }
+.proof { max-width: 1240px; margin: 0 auto clamp(40px, 5vw, 72px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.6vw, 36px); text-align: left; }
+.proof figure { margin: 0; }
+.proof h3 { font: 700 1.4rem/1.2 'Archivo', sans-serif; letter-spacing: -.02em; }
+.proof p { margin: 6px 0 18px; font-size: 1.05rem; line-height: 1.5; color: #67635a; }
+.proof img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+@media (max-width: 760px) {
+  .grow-tag span { font-size: .95rem; }
+  .grow-tag.normal { left: 0; top: 386px; }
+  .grow-tag.best { right: 18%; top: 43%; }
+  .grow-real { top: 500px; transform: translateY(-110%); padding: 6px; }
+  .proof { grid-template-columns: 1fr; gap: 36px; }
+}
+.grow-chart { padding-bottom: 58px; }

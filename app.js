@@ -1036,3 +1036,97 @@ document.querySelector('.coach-proof')?.addEventListener('click', e => {
   e.preventDefault();
   document.getElementById('breakdown')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+
+// ── Social media graph: plays through the days once, stops on the best one, then drag it ──
+(() => {
+  const el = document.getElementById('grow');
+  if (!el) return;
+  const days = el.dataset.days.split(',').map(Number), n = days.length, top = Math.max(...days), best = days.indexOf(top);
+  const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+  const read = el.querySelector('.grow-read'), num = read.querySelector('b'), when = read.querySelector('span');
+  const css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--text').trim(), hot = css.getPropertyValue('--accent').trim();
+  const date = i => { const d = new Date(el.dataset.start + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d; };
+  const say = i => date(i).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  let at = best, seen = n, W = 0, H = 0, raf = 0;
+
+  const months = el.querySelector('.grow-months');
+  for (let i = 0; i < n; i++) if (date(i).getUTCDate() === 1) {
+    const s = document.createElement('span');
+    s.textContent = date(i).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+    s.style.left = (i / n * 100) + '%';
+    months.appendChild(s);
+  }
+  function draw() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const step = W / n, bw = Math.max(.8, step * .62), foot = H - 1;
+    for (let i = 0; i < n; i++) {
+      const h = Math.max(2, days[i] / top * (H - 14));
+      ctx.globalAlpha = i <= seen || i === at ? 1 : .16;
+      ctx.fillStyle = i === at ? hot : ink;
+      ctx.fillRect(i * step + (step - bw) / 2, foot - h, i === at ? Math.max(2, bw) : bw, h);
+    }
+    ctx.globalAlpha = 1;
+    const x = (at + .5) * step;
+    ctx.fillStyle = hot;
+    const y = foot - Math.max(2, days[at] / top * (H - 14));
+    ctx.beginPath(); ctx.moveTo(x - 6, y - 12); ctx.lineTo(x + 6, y - 12); ctx.lineTo(x, y - 3); ctx.fill();
+    num.textContent = 'About ' + (days[at] * 1000).toLocaleString('en-US') + ' views';
+    when.textContent = say(at);
+    const rw = read.offsetWidth;
+    read.style.transform = `translateX(${Math.max(0, Math.min(W - rw, x - rw / 2))}px)`;
+    el.setAttribute('aria-valuenow', at);
+    el.setAttribute('aria-valuetext', say(at) + ', about ' + days[at] * 1000 + ' views');
+  }
+  function size() {
+    W = cv.clientWidth; H = cv.clientHeight;
+    if (!W) return;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    draw();
+  }
+  new ResizeObserver(size).observe(cv);
+  const stop = () => { cancelAnimationFrame(raf); seen = n; el.classList.add('done'); };
+  const reading = on => el.classList.toggle('reading', on);
+  const pick = e => {
+    if (el.classList.contains('real')) return;
+    stop(); reading(true);
+    const r = cv.getBoundingClientRect();
+    at = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n)));
+    draw();
+  };
+  el.addEventListener('pointerdown', pick);
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) pick(e); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { at = best; reading(false); draw(); } });
+  el.addEventListener('blur', () => { at = best; reading(false); draw(); });
+  el.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 30, PageDown: -30 }[e.key];
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : d ? at + d : null;
+    if (to === null) return;
+    e.preventDefault(); stop(); reading(true); at = Math.max(0, Math.min(n - 1, to)); draw();
+  });
+  const real = document.getElementById('growReal'), pic = el.querySelector('.grow-real');
+  real.onclick = () => {
+    if (!pic.src) pic.src = pic.dataset.src;
+    const on = el.classList.toggle('real');
+    real.setAttribute('aria-pressed', on);
+    real.textContent = on ? 'Back to the simple graph' : 'See the real TikTok graph';
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('done'); return; }
+  seen = at = 0;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now(), D = 4200;
+    const run = now => {
+      const k = Math.min(1, (now - t0) / D);
+      seen = at = Math.round(k * best);
+      if (k === 1) stop();
+      draw();
+      if (k < 1) raf = requestAnimationFrame(run);
+    };
+    raf = requestAnimationFrame(run);
+  }), { threshold: 0.45 });
+  io.observe(el);
+})();
